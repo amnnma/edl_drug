@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const pages = await getCollection('pages');
+const entry = pages.find(p => p.id === 'annex2');
+const { Content } = entry ? await render(entry) : { Content: null };
+---
+<Layout title="ภาคผนวก 2 — เภสัชตำรับโรงพยาบาล">
+  <div class="pane">
+    <div class="pane-header">
+      <a href="/" class="pane-back">← หน้าหลัก</a>
+      <div class="pane-title">ภาคผนวก 2 — เภสัชตำรับโรงพยาบาล</div>
+      <div class="pane-desc">ตัวอย่างสูตรตำรับรายการยาเภสัชตำรับโรงพยาบาล (ที่เป็นยาแผนปัจจุบัน) และสารช่วย</div>
+    </div>
+    <div class="prose">
+      {Content ? <Content /> : (
+        <p style="color:var(--text-dim)">ยังไม่มีข้อมูล — กรุณา run parse_annex2.py ก่อน</p>
+      )}
+    </div>
+  </div>
+</Layout>

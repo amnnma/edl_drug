@@ -1,0 +1,118 @@
+/* ── Thai font: Sarabun ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --sl-font: 'Sarabun', 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --sl-font-system: 'Sarabun', 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --sl-text-body-sm: 0.95rem;
+  --sl-line-height: 1.8;
+}
+
+/* Smooth Thai rendering */
+body {
+  font-family: var(--sl-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Drug tables ────────────────────────────────────────────────── */
+.sl-markdown-content table {
+  width: 100%;
+  font-size: 0.9rem;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+.sl-markdown-content th {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.75rem;
+  white-space: nowrap;
+}
+
+.sl-markdown-content td {
+  padding: 0.45rem 0.75rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--sl-color-gray-6);
+  line-height: 1.6;
+}
+
+.sl-markdown-content tr:last-child td {
+  border-bottom: none;
+}
+
+.sl-markdown-content tbody tr:hover td {
+  background: var(--sl-color-gray-7);
+}
+
+/* Account-type badge column */
+.sl-markdown-content td:last-child,
+.sl-markdown-content th:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Bold account badge (b / s / ex / R1 / R2) */
+.sl-markdown-content td strong {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Colour-code account types */
+.sl-markdown-content td strong:only-child {
+  /* b = basic green */
+}
+
+/* Blockquote notes/warnings */
+.sl-markdown-content blockquote {
+  border-left: 3px solid var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+  padding: 0.6rem 1rem;
+  margin: 0.75rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.88rem;
+  color: var(--sl-color-text);
+}
+
+.sl-markdown-content blockquote p {
+  margin: 0.25rem 0;
+}
+
+.sl-markdown-content blockquote strong:first-child {
+  color: var(--sl-color-accent-high);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Subheadings ────────────────────────────────────────────────── */
+.sl-markdown-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sl-color-accent-high);
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  padding-bottom: 0.35rem;
+  margin-top: 2rem;
+}
+
+/* ── Sidebar: tighter spacing for long drug group list ──────────── */
+.sidebar-content li {
+  font-size: 0.85rem;
+}
+
+/* ── Hero page ──────────────────────────────────────────────────── */
+.hero .sl-markdown-content h2 {
+  font-size: 1.1rem;
+  margin-top: 2rem;
+}

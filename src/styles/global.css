@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap');
+
+/* ─── Reset & tokens ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #fafafa;
+  --bg-pane:     #ffffff;
+  --text:        #333333;
+  --text-dim:    #888888;
+  --text-faint:  #bbb;
+  --border:      #e8e8e8;
+  --link:        #5e81ac;
+  --link-hover:  #3b6ea5;
+  --badge-b:     #2d7d46;
+  --badge-s:     #6f42c1;
+  --badge-ex:    #b45309;
+  --badge-r1:    #c0392b;
+  --badge-r2:    #c0392b;
+  --pane-width:  620px;
+  --nav-width:   220px;
+  --font: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size:   15px;
+  --line-height: 1.75;
+}
+
+html { font-size: var(--font-size); }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ─── App shell ─────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Left nav ──────────────────────────────────────────────────── */
+.nav {
+  width: var(--nav-width);
+  min-width: var(--nav-width);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  padding: 2rem 0;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.nav-title {
+  padding: 0 1.25rem 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+
+.nav-section {
+  margin-bottom: 0.25rem;
+}
+
+.nav-section-label {
+  display: block;
+  padding: 0.35rem 1.25rem 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 1rem;
+}
+
+.nav a {
+  display: block;
+  padding: 0.28rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  text-decoration: none;
+  border-radius: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.12s, background 0.12s;
+}
+
+.nav a:hover {
+  color: var(--text);
+  background: rgba(0,0,0,0.03);
+}
+
+.nav a.active {
+  color: var(--link);
+  background: rgba(94,129,172,0.08);
+  font-weight: 500;
+}
+
+/* ─── Panes container (horizontal scroll) ───────────────────────── */
+.panes {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Single pane ───────────────────────────────────────────────── */
+.pane {
+  width: var(--pane-width);
+  min-width: var(--pane-width);
+  max-width: var(--pane-width);
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid var(--border);
+  background: var(--bg-pane);
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  padding: 2.5rem 2.75rem 4rem;
+}
+
+.pane:last-child { border-right: none; }
+
+/* ─── Pane header ───────────────────────────────────────────────── */
+.pane-header {
+  margin-bottom: 2rem;
+}
+
+.pane-back {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.pane-back:hover { color: var(--link); }
+
+.pane-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.pane-desc {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+/* ─── Prose typography ──────────────────────────────────────────── */
+.prose h2 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 2.5rem 0 1rem;
+}
+
+.prose h3 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose p {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.prose a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.prose a:hover { text-decoration: underline; }
+
+/* ─── Drug table ────────────────────────────────────────────────── */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.prose th {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.prose td {
+  padding: 0.38rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.prose tr:last-child td { border-bottom: none; }
+
+.prose tbody tr:hover td { background: rgba(0,0,0,0.018); }
+
+/* # column narrow */
+.prose td:first-child,
+.prose th:first-child {
+  width: 2rem;
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  text-align: right;
+  padding-right: 0.75rem;
+}
+
+/* Dosage form column */
+.prose td:nth-child(3) {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
+
+/* Account badge column */
+.prose td:last-child,
+.prose th:last-child {
+  width: 3.5rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Bold = account type badge */
+.prose td strong {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  letter-spacing: 0.03em;
+}
+
+/* colour-code by badge text */
+.prose td strong:only-child {
+  background: #e8f5e9; color: var(--badge-b);   /* default = b */
+}
+
+/* Override via JS or wrapping class — or just use data value */
+
+/* ─── Blockquote (conditions / warnings) ────────────────────────── */
+.prose blockquote {
+  margin: 1rem 0;
+  padding: 0.65rem 1rem;
+  border-left: 2px solid var(--border);
+  background: transparent;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+.prose blockquote strong:first-child {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--badge-ex);
+  margin-bottom: 0.3rem;
+}
+
+/* ─── Index page: group cards ───────────────────────────────────── */
+.group-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.group-card {
+  display: block;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--bg-pane);
+}
+
+.group-card:hover {
+  border-color: var(--link);
+  box-shadow: 0 2px 8px rgba(94,129,172,0.12);
+}
+
+.group-card-num {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.3rem;
+}
+
+.group-card-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.group-card-th {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+}
+
+/* ─── Mobile ────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .nav { display: none; }
+  .pane {
+    width: 100vw;
+    min-width: 100vw;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  .group-grid { grid-template-columns: 1fr; }
+}

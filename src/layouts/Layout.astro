@@ -1,0 +1,303 @@
+---
+export interface Props {
+  title?: string;
+  activeSlug?: string;
+}
+
+const { title = 'บัญชียาหลักแห่งชาติ พ.ศ. 2569', activeSlug } = Astro.props;
+
+const groups = [
+  { num: 1,  slug: 'group-1-gi',           th: 'ระบบทางเดินอาหาร' },
+  { num: 2,  slug: 'group-2-cv',           th: 'หัวใจและหลอดเลือด' },
+  { num: 3,  slug: 'group-3-resp',         th: 'ทางเดินหายใจ' },
+  { num: 4,  slug: 'group-4-cns',          th: 'ระบบประสาท' },
+  { num: 5,  slug: 'group-5-infect',       th: 'การติดเชื้อ' },
+  { num: 6,  slug: 'group-6-endo',         th: 'ต่อมไร้ท่อ' },
+  { num: 7,  slug: 'group-7-obgyn',        th: 'สูติกรรม' },
+  { num: 8,  slug: 'group-8-onco',         th: 'มะเร็งวิทยา' },
+  { num: 9,  slug: 'group-9-nutrition',    th: 'โภชนาการและเลือด' },
+  { num: 10, slug: 'group-10-msk',         th: 'กล้ามเนื้อและข้อ' },
+  { num: 11, slug: 'group-11-eye',         th: 'ดวงตา' },
+  { num: 12, slug: 'group-12-ent',         th: 'หู จมูก ช่องปาก' },
+  { num: 13, slug: 'group-13-skin',        th: 'ผิวหนัง' },
+  { num: 14, slug: 'group-14-vaccines',    th: 'วัคซีน' },
+  { num: 15, slug: 'group-15-anaesthesia', th: 'ยาสลบ' },
+  { num: 16, slug: 'group-16-poison',      th: 'พิษวิทยา' },
+  { num: 17, slug: 'group-17-contrast',    th: 'สารทึบรังสี' },
+];
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | บัญชียาหลักแห่งชาติ</title>
+  <link rel="stylesheet" href="/styles/global.css" />
+</head>
+<body>
+  <!-- Mobile overlay -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <div class="app">
+    <!-- Left navigation -->
+    <nav class="nav" id="nav">
+      <div class="nav-title">
+        <a href="/" style="text-decoration:none;color:inherit;">บัญชียาหลักแห่งชาติ</a>
+        <div style="font-weight:400;margin-top:2px;font-size:0.65rem;color:var(--text-faint)">พ.ศ. 2569 · เล่ม ๑๔๓ ตอนพิเศษ ๘๕ ง</div>
+      </div>
+
+      <div class="nav-section">
+        <a href="/search/" class={`nav-search-link${activeSlug === 'search' ? ' active' : ''}`}>
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="9" r="6"/><line x1="15" y1="15" x2="20" y2="20"/>
+          </svg>
+          ค้นหายา
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-label">ภาคผนวก 1</span>
+        {groups.map(g => (
+          <a
+            href={`/drugs/${g.slug}/`}
+            class={activeSlug === g.slug ? 'active' : ''}
+            data-pane-href={`/drugs/${g.slug}/`}
+          >
+            <span class="nav-num">{String(g.num).padStart(2,'0')}</span>{g.th}
+          </a>
+        ))}
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-label">เพิ่มเติม</span>
+        <a href="/herbal/list/">ยาสมุนไพร (ภาคผนวก 2)</a>
+        <a href="/intro/definitions/">คำอธิบายและคำย่อ</a>
+        <a href="/reference/source/">แหล่งที่มา</a>
+      </div>
+    </nav>
+
+    <!-- Panes container -->
+    <div class="panes" id="panes">
+      <slot />
+    </div>
+  </div>
+
+  <!-- Mobile hamburger -->
+  <button class="hamburger" id="hamburger" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </button>
+
+  <script>
+    // ── Mobile drawer ──────────────────────────────────────────────────────
+    const nav      = document.getElementById('nav');
+    const overlay  = document.getElementById('drawer-overlay');
+    const burger   = document.getElementById('hamburger');
+
+    function openDrawer()  { nav?.classList.add('open'); overlay?.classList.add('show'); }
+    function closeDrawer() { nav?.classList.remove('open'); overlay?.classList.remove('show'); }
+
+    burger?.addEventListener('click', () => nav?.classList.contains('open') ? closeDrawer() : openDrawer());
+    overlay?.addEventListener('click', closeDrawer);
+
+    // ── Badge coloriser ────────────────────────────────────────────────────
+    const COLORS: Record<string, { bg: string; color: string }> = {
+      b:  { bg:'#e8f5e9', color:'#2d7d46' },
+      s:  { bg:'#f3e8ff', color:'#6f42c1' },
+      ex: { bg:'#fff7ed', color:'#b45309' },
+      R1: { bg:'#fef2f2', color:'#b91c1c' },
+      R2: { bg:'#fff1f2', color:'#9f1239' },
+    };
+
+    function colorBadges(root: Element | Document = document) {
+      root.querySelectorAll('.prose td strong').forEach(el => {
+        const key = el.textContent?.trim() ?? '';
+        const c = COLORS[key];
+        if (c) {
+          (el as HTMLElement).style.background = c.bg;
+          (el as HTMLElement).style.color = c.color;
+        }
+      });
+    }
+
+    // Make drug name cells look clickable
+    function activateDrugLinks(root: Element | Document = document) {
+      root.querySelectorAll('.prose tbody tr').forEach(tr => {
+        const cells = tr.querySelectorAll('td');
+        if (cells.length < 2) return;
+        const nameCell = cells[1] as HTMLElement;
+        if (nameCell.dataset.drugLinked) return;
+        nameCell.dataset.drugLinked = '1';
+        nameCell.classList.add('drug-name-cell');
+        nameCell.title = 'คลิกเพื่อดูรายละเอียด';
+      });
+    }
+
+    // ── Drug detail index ──────────────────────────────────────────────────
+    let drugIndex: any[] | null = null;
+
+    async function loadDrugIndex() {
+      if (drugIndex) return drugIndex;
+      const r = await fetch('/search-index.json');
+      drugIndex = await r.json();
+      return drugIndex!;
+    }
+
+    function badgeHtml(acc: string) {
+      const c = COLORS[acc] || { bg:'#eee', color:'#555' };
+      return `<span class="detail-badge" style="background:${c.bg};color:${c.color}">${acc}</span>`;
+    }
+
+    function buildDetailPane(name: string, entries: any[]) {
+      const forms = entries.map((e, i) => `
+        <tr>
+          <td>${i === 0 ? name : ''}</td>
+          <td>${e.form || '—'}</td>
+          <td>${badgeHtml(e.account)}</td>
+        </tr>`).join('');
+
+      const condEntries = entries.filter(e => e.conditions);
+      const condHtml = condEntries.length
+        ? `<div class="detail-section-label">เงื่อนไขการใช้</div>
+           ${condEntries.map(e => `<div class="detail-cond">${e.conditions}</div>`).join('')}`
+        : '';
+
+      const section = entries[0]?.section || '';
+      const group   = entries[0]?.group || '';
+
+      const pane = document.createElement('div');
+      pane.className = 'pane pane-enter';
+      pane.dataset.paneSrc = `detail:${name}`;
+      pane.innerHTML = `
+        <div class="pane-header">
+          <div class="pane-title detail-drug-title">${name}</div>
+          ${section ? `<div class="pane-desc">${section}</div>` : ''}
+        </div>
+        <table class="detail-table">
+          <thead><tr><th>ชื่อยา</th><th>รูปแบบ</th><th>บัญชี</th></tr></thead>
+          <tbody>${forms}</tbody>
+        </table>
+        ${condHtml}
+        ${group ? `<div class="detail-group-link"><a href="/drugs/${group}/" data-pane-href="/drugs/${group}/">← ดูกลุ่มยาทั้งหมด</a></div>` : ''}
+      `;
+      return pane;
+    }
+
+    async function showDrugDetail(name: string) {
+      const key = `detail:${name}`;
+      if (panesEl?.querySelector(`[data-pane-src="${key}"]`)) {
+        panesEl!.querySelector(`[data-pane-src="${key}"]`)
+          ?.scrollIntoView({ behavior: 'smooth', inline: 'start' });
+        return;
+      }
+      const idx = await loadDrugIndex();
+      const entries = idx.filter(e => e.name === name);
+      if (!entries.length) return;
+
+      const pane = buildDetailPane(name, entries);
+      addCloseBtn(pane, key);
+      panesEl?.appendChild(pane);
+      colorBadges(pane);
+      // Wire up any group link inside detail pane
+      pane.querySelectorAll('[data-pane-href]').forEach(link => {
+        link.addEventListener('click', (e: Event) => {
+          e.preventDefault();
+          openPane((link as HTMLElement).dataset['paneHref'] ?? '');
+        });
+      });
+
+      requestAnimationFrame(() => {
+        pane.classList.remove('pane-enter');
+        pane.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      });
+    }
+
+    // ── Stacked panes ──────────────────────────────────────────────────────
+    const panesEl = document.getElementById('panes');
+
+    function addCloseBtn(pane: HTMLElement, key: string) {
+      const btn = document.createElement('button');
+      btn.className = 'pane-close';
+      btn.innerHTML = '×';
+      btn.title = 'ปิด';
+      btn.addEventListener('click', () => {
+        pane.classList.add('pane-exit');
+        setTimeout(() => pane.remove(), 200);
+        // Update URL stack (only for group panes, not detail)
+        if (key.startsWith('/drugs/')) {
+          const url = new URL(location.href);
+          const stack = url.searchParams.get('stack')?.split(',').filter(Boolean) ?? [];
+          const slug = key.replace(/^\/drugs\//, '').replace(/\/$/, '');
+          url.searchParams.set('stack', stack.filter(s => s !== slug).join(','));
+          if (!url.searchParams.get('stack')) url.searchParams.delete('stack');
+          history.replaceState({}, '', url);
+        }
+      });
+      pane.prepend(btn);
+    }
+
+    async function openPane(href: string) {
+      if (panesEl?.querySelector(`[data-pane-src="${href}"]`)) {
+        panesEl!.querySelector(`[data-pane-src="${href}"]`)
+          ?.scrollIntoView({ behavior: 'smooth', inline: 'start' });
+        return;
+      }
+
+      const res  = await fetch(href);
+      const html = await res.text();
+      const doc  = new DOMParser().parseFromString(html, 'text/html');
+      const pane = doc.querySelector('.pane') as HTMLElement | null;
+      if (!pane) return;
+
+      pane.dataset.paneSrc = href;
+      pane.classList.add('pane-enter');
+      addCloseBtn(pane, href);
+      panesEl?.appendChild(pane);
+
+      colorBadges(pane);
+      activateDrugLinks(pane);
+
+      requestAnimationFrame(() => {
+        pane.classList.remove('pane-enter');
+        pane.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      });
+
+      const url  = new URL(location.href);
+      const slug = href.replace(/^\/drugs\//, '').replace(/\/$/, '');
+      const stack = url.searchParams.get('stack')?.split(',').filter(Boolean) ?? [];
+      if (!stack.includes(slug)) stack.push(slug);
+      url.searchParams.set('stack', stack.join(','));
+      history.pushState({}, '', url);
+
+      document.querySelectorAll('.nav a').forEach(a => {
+        a.classList.toggle('active', (a as HTMLAnchorElement).href.includes(slug));
+      });
+    }
+
+    // Intercept nav clicks with data-pane-href
+    document.querySelectorAll('[data-pane-href]').forEach(link => {
+      link.addEventListener('click', (e: Event) => {
+        e.preventDefault();
+        closeDrawer();
+        openPane((link as HTMLElement).dataset['paneHref'] ?? '');
+      });
+    });
+
+    // Drug name cell click delegation on panes container
+    panesEl?.addEventListener('click', async (e: Event) => {
+      const td = (e.target as HTMLElement).closest('.drug-name-cell') as HTMLElement | null;
+      if (!td) return;
+      e.stopPropagation();
+      const name = td.textContent?.trim();
+      if (name) showDrugDetail(name);
+    });
+
+    // Restore stack from URL on load
+    const initStack = new URL(location.href).searchParams.get('stack')?.split(',').filter(Boolean) ?? [];
+    initStack.forEach(slug => openPane(`/drugs/${slug}/`));
+
+    // Activate drug links on the initial (server-rendered) pane
+    colorBadges();
+    activateDrugLinks();
+  </script>
+</body>
+</html>

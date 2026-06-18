@@ -1,0 +1,578 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap');
+
+/* ─── Reset & tokens ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #fafafa;
+  --bg-pane:     #ffffff;
+  --text:        #333333;
+  --text-dim:    #888888;
+  --text-faint:  #bbb;
+  --border:      #e8e8e8;
+  --link:        #5e81ac;
+  --link-hover:  #3b6ea5;
+  --pane-width:  620px;
+  --nav-width:   220px;
+  --font: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html { font-size: 15px; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ─── App shell ─────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Left nav ──────────────────────────────────────────────────── */
+.nav {
+  width: var(--nav-width);
+  min-width: var(--nav-width);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  padding: 2rem 0 4rem;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 50;
+  scrollbar-width: thin;
+}
+
+.nav-title {
+  padding: 0 1.25rem 1.1rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.6rem;
+}
+
+.nav-title a { color: inherit; text-decoration: none; }
+
+.nav-section {
+  margin-bottom: 0.1rem;
+}
+
+.nav-section-label {
+  display: block;
+  padding: 0.5rem 1.25rem 0.2rem;
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 0.5rem;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.26rem 1.25rem;
+  font-size: 0.81rem;
+  color: var(--text-dim);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.12s, background 0.12s;
+}
+
+.nav a:hover   { color: var(--text); background: rgba(0,0,0,0.03); }
+.nav a.active  { color: var(--link); background: rgba(94,129,172,0.08); font-weight: 500; }
+
+.nav-num {
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.nav-search-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 1.25rem 0.3rem;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.12s;
+  margin-top: 0.2rem;
+}
+.nav-search-link:hover { color: var(--text); }
+.nav-search-link.active { color: var(--link); font-weight: 500; }
+.nav-search-link svg { flex-shrink: 0; }
+
+/* ─── Panes container ───────────────────────────────────────────── */
+.panes {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* ─── Single pane ───────────────────────────────────────────────── */
+.pane {
+  width: var(--pane-width);
+  min-width: var(--pane-width);
+  max-width: var(--pane-width);
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid var(--border);
+  background: var(--bg-pane);
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  padding: 2.5rem 2.75rem 4rem;
+  scrollbar-width: thin;
+  position: relative;
+}
+
+.pane:last-child { border-right: none; }
+
+/* Pane enter/exit animations */
+.pane-enter {
+  animation: slideIn 0.18s ease-out;
+}
+.pane-exit {
+  animation: slideOut 0.18s ease-in forwards;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(24px); }
+}
+
+/* Close button (added to stacked panes) */
+.pane-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-faint);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.12s, border-color 0.12s;
+  z-index: 10;
+}
+.pane-close:hover { color: var(--text); border-color: var(--text-dim); }
+
+/* ─── Pane header ───────────────────────────────────────────────── */
+.pane-header {
+  margin-bottom: 2rem;
+}
+
+.pane-back {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+}
+.pane-back:hover { color: var(--link); }
+
+.pane-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 0.3rem;
+}
+
+.pane-desc {
+  font-size: 0.81rem;
+  color: var(--text-dim);
+}
+
+/* ─── Prose ──────────────────────────────────────────────────────── */
+.prose h2 {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 2.5rem 0 1rem;
+}
+
+/* Sticky subsection header */
+.prose h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin: 0;
+  padding: 0.6rem 0 0.5rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg-pane);
+  z-index: 5;
+}
+
+.prose p {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.prose a { color: var(--link); text-decoration: none; }
+.prose a:hover { text-decoration: underline; }
+
+/* ─── Drug table ────────────────────────────────────────────────── */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 0.4rem 0 1.25rem;
+}
+
+.prose th {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: left;
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.prose td {
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.prose tr:last-child td { border-bottom: none; }
+.prose tbody tr:hover td { background: rgba(0,0,0,0.018); }
+
+.prose td:first-child, .prose th:first-child {
+  width: 1.8rem;
+  color: var(--text-faint);
+  font-size: 0.76rem;
+  text-align: right;
+  padding-right: 0.6rem;
+}
+
+.prose td:nth-child(3) { color: var(--text-dim); font-size: 0.81rem; }
+
+.prose td:last-child, .prose th:last-child {
+  width: 3.2rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.prose td strong {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.03em;
+  background: #e8f5e9;
+  color: #2d7d46;
+}
+
+/* ─── Blockquote (conditions/warnings) ─────────────────────────── */
+.prose blockquote {
+  margin: 0.75rem 0;
+  padding: 0.55rem 0.9rem;
+  border-left: 2px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.prose blockquote strong:first-child {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b45309;
+  margin-bottom: 0.3rem;
+}
+
+/* ─── Index page ─────────────────────────────────────────────────── */
+.group-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.group-card {
+  display: block;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--bg-pane);
+}
+
+.group-card:hover {
+  border-color: var(--link);
+  box-shadow: 0 2px 8px rgba(94,129,172,0.1);
+}
+
+.group-card-num {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.25rem;
+}
+
+.group-card-name {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.group-card-th {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+
+/* ─── Yellow search highlight (global) ──────────────────────────── */
+mark {
+  background: #fef08a;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ─── Hamburger (mobile) ─────────────────────────────────────────── */
+.hamburger {
+  display: none;
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--text);
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  z-index: 200;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.2s;
+}
+
+/* Drawer overlay */
+.drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 40;
+}
+
+.drawer-overlay.show { display: block; }
+
+/* ─── Drug name cells (clickable) ───────────────────────────────── */
+.drug-name-cell {
+  cursor: pointer;
+  color: var(--link);
+}
+.drug-name-cell:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ─── Drug detail pane ───────────────────────────────────────────── */
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin: 0 0 1.25rem;
+}
+.detail-table th {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: left;
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+.detail-table td {
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.detail-table tr:last-child td { border-bottom: none; }
+.detail-table td:first-child {
+  font-weight: 500;
+  color: var(--text);
+  min-width: 8rem;
+}
+.detail-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.03em;
+}
+.detail-section-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 1.25rem 0 0.5rem;
+}
+.detail-cond {
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  line-height: 1.65;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid var(--border);
+  margin-bottom: 0.5rem;
+}
+.detail-group-link {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+}
+.detail-group-link a { color: var(--link); text-decoration: none; }
+.detail-group-link a:hover { text-decoration: underline; }
+
+/* ─── Drug group count summary ──────────────────────────────────── */
+.count-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.count-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  padding-right: 1rem;
+  border-right: 1px solid var(--border);
+}
+.count-num {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.count-label {
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  margin-top: 0.2rem;
+  white-space: nowrap;
+}
+.count-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.count-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: 6px;
+  gap: 0.1rem;
+}
+.pill-key {
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  color: var(--c);
+  letter-spacing: 0.04em;
+}
+.pill-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c);
+  line-height: 1;
+}
+.pill-lbl {
+  font-size: 0.6rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .nav {
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: 2px 0 16px rgba(0,0,0,.12);
+  }
+  .nav.open { transform: translateX(0); }
+
+  .hamburger { display: flex; }
+
+  .pane {
+    width: 100vw;
+    min-width: 100vw;
+    max-width: 100vw;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  .group-grid { grid-template-columns: 1fr; }
+}

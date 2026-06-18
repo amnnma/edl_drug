@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import drugData from '../../data/drug_counts.json';
+
+export async function getStaticPaths() {
+  const drugs = await getCollection('drugs');
+  return drugs.map(entry => ({
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const slug = Astro.params.slug;
+
+const groupInfo = drugData.groups.find(g => g.slug === slug);
+const counts = groupInfo?.counts ?? {};
+const total = groupInfo?.total ?? 0;
+
+const BADGES = [
+  { key: 'b',  label: 'พื้นฐาน', color: '#2d7d46', bg: '#e8f5e9' },
+  { key: 's',  label: 'ทางเลือก', color: '#6f42c1', bg: '#f3e8ff' },
+  { key: 'ex', label: 'เฉพาะโรค', color: '#b45309', bg: '#fff7ed' },
+  { key: 'R1', label: 'โครงการพิเศษ', color: '#b91c1c', bg: '#fef2f2' },
+  { key: 'R2', label: 'ผู้ป่วยเฉพาะราย', color: '#9f1239', bg: '#fff1f2' },
+];
+---
+<Layout title={entry.data.title} activeSlug={slug}>
+  <div class="pane">
+    <div class="pane-header">
+      <a href="/" class="pane-back">← บัญชียาหลักแห่งชาติ</a>
+      <div class="pane-title">{entry.data.title}</div>
+      {entry.data.description && (
+        <div class="pane-desc">{entry.data.description}</div>
+      )}
+    </div>
+
+    <!-- Count summary -->
+    {total > 0 && (
+      <div class="count-summary">
+        <div class="count-total">
+          <span class="count-num">{total}</span>
+          <span class="count-label">รายการยา</span>
+        </div>
+        <div class="count-pills">
+          {BADGES.filter(b => counts[b.key] > 0).map(b => (
+            <div class="count-pill" style={`--c:${b.color};--bg:${b.bg}`}>
+              <span class="pill-key">{b.key}</span>
+              <span class="pill-val">{counts[b.key]}</span>
+              <span class="pill-lbl">{b.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+</Layout>
+

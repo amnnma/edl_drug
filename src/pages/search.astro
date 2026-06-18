@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="ค้นหายา">
+  <div class="pane" id="search-pane">
+    <div class="pane-header">
+      <div class="pane-title">ค้นหายา</div>
+      <div class="pane-desc">พิมพ์ชื่อยา, รูปแบบ, หรือเงื่อนไขการใช้ เพื่อค้นหา</div>
+    </div>
+
+    <div class="search-box-wrap">
+      <input
+        id="search-input"
+        type="search"
+        placeholder="เช่น Omeprazole, warfarin, ยาฉีด..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <div id="search-meta" class="search-meta"></div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</Layout>
+
+<script>
+const GROUP_LABELS = {
+  'group-1-gi':           'กลุ่มยา 1 — Gastro-intestinal',
+  'group-2-cv':           'กลุ่มยา 2 — Cardiovascular',
+  'group-3-resp':         'กลุ่มยา 3 — Respiratory',
+  'group-4-cns':          'กลุ่มยา 4 — Central nervous system',
+  'group-5-infect':       'กลุ่มยา 5 — Infections',
+  'group-6-endo':         'กลุ่มยา 6 — Endocrine',
+  'group-7-obgyn':        'กลุ่มยา 7 — Obstetrics & Gynaecology',
+  'group-8-onco':         'กลุ่มยา 8 — Malignant disease',
+  'group-9-nutrition':    'กลุ่มยา 9 — Nutrition & blood',
+  'group-10-msk':         'กลุ่มยา 10 — Musculoskeletal',
+  'group-11-eye':         'กลุ่มยา 11 — Eye',
+  'group-12-ent':         'กลุ่มยา 12 — Ear, nose, oropharynx',
+  'group-13-skin':        'กลุ่มยา 13 — Skin',
+  'group-14-vaccines':    'กลุ่มยา 14 — Vaccines',
+  'group-15-anaesthesia': 'กลุ่มยา 15 — Anaesthesia',
+  'group-16-poison':      'กลุ่มยา 16 — Poisoning & Toxicology',
+  'group-17-contrast':    'กลุ่มยา 17 — Contrast media',
+};
+
+const ACC_COLOR = {
+  b:  { bg:'#e8f5e9', color:'#2d7d46' },
+  s:  { bg:'#f3e8ff', color:'#6f42c1' },
+  ex: { bg:'#fff7ed', color:'#b45309' },
+  R1: { bg:'#fef2f2', color:'#b91c1c' },
+  R2: { bg:'#fff1f2', color:'#9f1239' },
+};
+
+let index = null;
+
+async function loadIndex() {
+  if (index) return index;
+  const r = await fetch('/search-index.json');
+  index = await r.json();
+  return index;
+}
+
+function escapeRe(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlight(text, query) {
+  if (!query || !text) return text || '';
+  const re = new RegExp(`(${escapeRe(query)})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function accBadge(acc) {
+  const c = ACC_COLOR[acc] || { bg:'#eee', color:'#555' };
+  return `<span class="r-badge" style="background:${c.bg};color:${c.color}">${acc}</span>`;
+}
+
+async function doSearch(q) {
+  const meta  = document.getElementById('search-meta');
+  const res   = document.getElementById('search-results');
+  if (!q || q.length < 2) {
+    meta.textContent = '';
+    res.innerHTML = '';
+    return;
+  }
+
+  const data = await loadIndex();
+  const lower = q.toLowerCase();
+  const hits = data.filter(e =>
+    e.name.toLowerCase().includes(lower) ||
+    e.form.toLowerCase().includes(lower) ||
+    e.conditions.toLowerCase().includes(lower) ||
+    e.section.toLowerCase().includes(lower)
+  ).slice(0, 80);
+
+  meta.textContent = hits.length === 0
+    ? 'ไม่พบผลลัพธ์'
+    : `พบ ${hits.length} รายการ${hits.length === 80 ? ' (แสดง 80 รายการแรก)' : ''}`;
+
+  if (hits.length === 0) {
+    res.innerHTML = '';
+    return;
+  }
+
+  res.innerHTML = hits.map(e => {
+    const hlName = highlight(e.name, q);
+    const hlForm = highlight(e.form, q);
+    const hlCond = e.conditions ? highlight(e.conditions.slice(0, 120) + (e.conditions.length > 120 ? '…' : ''), q) : '';
+    const hlSec  = highlight(e.section, q);
+    const groupLabel = GROUP_LABELS[e.group] || e.group;
+    return `
+      <a class="r-card" href="/drugs/${e.group}/">
+        <div class="r-top">
+          ${accBadge(e.account)}
+          <span class="r-name">${hlName}</span>
+        </div>
+        ${hlForm ? `<div class="r-form">${hlForm}</div>` : ''}
+        ${hlCond ? `<div class="r-cond">${hlCond}</div>` : ''}
+        <div class="r-meta">${hlSec} · <span class="r-group">${groupLabel}</span></div>
+      </a>`;
+  }).join('');
+}
+
+const input = document.getElementById('search-input');
+let timer;
+input?.addEventListener('input', e => {
+  clearTimeout(timer);
+  timer = setTimeout(() => doSearch(e.target.value.trim()), 160);
+});
+
+// Focus on load
+input?.focus();
+</script>
+
+<style>
+.search-box-wrap {
+  margin-bottom: 1rem;
+}
+#search-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+#search-input:focus {
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px rgba(94,129,172,0.12);
+}
+.search-meta {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  margin-bottom: 0.75rem;
+}
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.r-card {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.r-card:hover {
+  border-color: var(--link);
+  box-shadow: 0 2px 6px rgba(94,129,172,0.1);
+}
+.r-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+.r-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.r-name {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.r-form {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 0.15rem;
+}
+.r-cond {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-bottom: 0.2rem;
+  line-height: 1.5;
+}
+.r-meta {
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+.r-group { color: var(--link); }
+
+/* Yellow highlight */
+:global(mark) {
+  background: #fef08a;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+</style>

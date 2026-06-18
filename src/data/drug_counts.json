@@ -1,0 +1,249 @@
+{
+  "groups": [
+    {
+      "num": 1,
+      "slug": "group-1-gi",
+      "en": "กลุ่มยา 1 — Gastro-intestinal system",
+      "th": "ระบบทางเดินอาหาร",
+      "counts": {
+        "b": 26,
+        "s": 4,
+        "ex": 6,
+        "R1": 0,
+        "R2": 1
+      },
+      "total": 37
+    },
+    {
+      "num": 2,
+      "slug": "group-2-cv",
+      "en": "กลุ่มยา 2 — Cardiovascular system",
+      "th": "หัวใจและหลอดเลือด",
+      "counts": {
+        "b": 41,
+        "s": 8,
+        "ex": 15,
+        "R1": 1,
+        "R2": 1
+      },
+      "total": 66
+    },
+    {
+      "num": 3,
+      "slug": "group-3-resp",
+      "en": "กลุ่มยา 3 — Respiratory system",
+      "th": "ทางเดินหายใจ",
+      "counts": {
+        "b": 26,
+        "s": 3,
+        "ex": 2,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 31
+    },
+    {
+      "num": 4,
+      "slug": "group-4-cns",
+      "en": "กลุ่มยา 4 — Central nervous system",
+      "th": "ระบบประสาทส่วนกลาง",
+      "counts": {
+        "b": 61,
+        "s": 18,
+        "ex": 16,
+        "R1": 2,
+        "R2": 1
+      },
+      "total": 98
+    },
+    {
+      "num": 5,
+      "slug": "group-5-infect",
+      "en": "กลุ่มยา 5 — Infections",
+      "th": "การติดเชื้อ",
+      "counts": {
+        "b": 74,
+        "s": 24,
+        "ex": 30,
+        "R1": 0,
+        "R2": 8
+      },
+      "total": 136
+    },
+    {
+      "num": 6,
+      "slug": "group-6-endo",
+      "en": "กลุ่มยา 6 — Endocrine system",
+      "th": "ต่อมไร้ท่อ",
+      "counts": {
+        "b": 17,
+        "s": 5,
+        "ex": 17,
+        "R1": 0,
+        "R2": 5
+      },
+      "total": 44
+    },
+    {
+      "num": 7,
+      "slug": "group-7-obgyn",
+      "en": "กลุ่มยา 7 — Obstetrics, Gynaecology and Urinary-tract",
+      "th": "สูติกรรมและนรีเวช",
+      "counts": {
+        "b": 17,
+        "s": 2,
+        "ex": 4,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 23
+    },
+    {
+      "num": 8,
+      "slug": "group-8-onco",
+      "en": "กลุ่มยา 8 — Malignant disease and Immunosuppression",
+      "th": "มะเร็งวิทยา",
+      "counts": {
+        "b": 30,
+        "s": 1,
+        "ex": 22,
+        "R1": 0,
+        "R2": 10
+      },
+      "total": 63
+    },
+    {
+      "num": 9,
+      "slug": "group-9-nutrition",
+      "en": "กลุ่มยา 9 — Nutrition and blood",
+      "th": "โภชนาการและเลือด",
+      "counts": {
+        "b": 73,
+        "s": 7,
+        "ex": 8,
+        "R1": 0,
+        "R2": 6
+      },
+      "total": 94
+    },
+    {
+      "num": 10,
+      "slug": "group-10-msk",
+      "en": "กลุ่มยา 10 — Musculoskeletal and joint diseases",
+      "th": "กล้ามเนื้อและข้อ",
+      "counts": {
+        "b": 16,
+        "s": 4,
+        "ex": 2,
+        "R1": 0,
+        "R2": 2
+      },
+      "total": 24
+    },
+    {
+      "num": 11,
+      "slug": "group-11-eye",
+      "en": "กลุ่มยา 11 — Eye",
+      "th": "ดวงตา",
+      "counts": {
+        "b": 16,
+        "s": 20,
+        "ex": 14,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 50
+    },
+    {
+      "num": 12,
+      "slug": "group-12-ent",
+      "en": "กลุ่มยา 12 — Ear, nose, oropharynx and oral cavity",
+      "th": "หู จมูก ช่องปาก",
+      "counts": {
+        "b": 36,
+        "s": 4,
+        "ex": 0,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 40
+    },
+    {
+      "num": 13,
+      "slug": "group-13-skin",
+      "en": "กลุ่มยา 13 — Skin",
+      "th": "ผิวหนัง",
+      "counts": {
+        "b": 37,
+        "s": 3,
+        "ex": 6,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 46
+    },
+    {
+      "num": 14,
+      "slug": "group-14-vaccines",
+      "en": "กลุ่มยา 14 — Immunological products and vaccines",
+      "th": "วัคซีนและผลิตภัณฑ์ภูมิคุ้มกัน",
+      "counts": {
+        "b": 21,
+        "s": 1,
+        "ex": 0,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 22
+    },
+    {
+      "num": 15,
+      "slug": "group-15-anaesthesia",
+      "en": "กลุ่มยา 15 — Anaesthesia",
+      "th": "ยาสลบ",
+      "counts": {
+        "b": 22,
+        "s": 6,
+        "ex": 2,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 30
+    },
+    {
+      "num": 16,
+      "slug": "group-16-poison",
+      "en": "กลุ่มยา 16 — Drugs used in poisoning and toxicology",
+      "th": "พิษวิทยา",
+      "counts": {
+        "b": 20,
+        "s": 9,
+        "ex": 8,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 37
+    },
+    {
+      "num": 17,
+      "slug": "group-17-contrast",
+      "en": "กลุ่มยา 17 — Contrast media and Radiopharmaceuticals",
+      "th": "สารทึบรังสี",
+      "counts": {
+        "b": 1,
+        "s": 0,
+        "ex": 12,
+        "R1": 0,
+        "R2": 0
+      },
+      "total": 13
+    }
+  ],
+  "totals": {
+    "b": 534,
+    "s": 119,
+    "ex": 164,
+    "R1": 3,
+    "R2": 34
+  }
+}

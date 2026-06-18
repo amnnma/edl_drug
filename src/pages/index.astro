@@ -1,0 +1,258 @@
+---
+import Layout from '../layouts/Layout.astro';
+import drugData from '../data/drug_counts.json';
+
+const { groups, totals } = drugData;
+const grandTotal = Object.values(totals).reduce((a, b) => a + b, 0);
+
+const ACCOUNT = [
+  {
+    key: 'b',
+    label: 'บัญชียาพื้นฐาน',
+    short: 'Basic',
+    color: '#2d7d46',
+    bg: '#e8f5e9',
+    explain: 'ยาที่ควรเลือกใช้ก่อน — ได้รับการพิสูจน์ว่ามีประสิทธิผลและปลอดภัยสูงสุด แพทย์ทั่วไปสั่งใช้ได้',
+  },
+  {
+    key: 's',
+    label: 'บัญชียาทางเลือก',
+    short: 'Supplemental',
+    color: '#6f42c1',
+    bg: '#f3e8ff',
+    explain: 'ใช้เมื่อยาพื้นฐาน (b) ใช้ไม่ได้ผล หรือเป็นยาร่วม/ยาเสริม ต้องมีเหตุผลในการเลือกใช้แทน',
+  },
+  {
+    key: 'ex',
+    label: 'บัญชียาเฉพาะโรค',
+    short: 'Exclusive',
+    color: '#b45309',
+    bg: '#fff7ed',
+    explain: 'มีเงื่อนไขการใช้เฉพาะ — ต้องสั่งโดยแพทย์ผู้เชี่ยวชาญเฉพาะทาง และต้องติดตามการใช้อย่างใกล้ชิด',
+  },
+  {
+    key: 'R1',
+    label: 'บัญชียาโครงการพิเศษ',
+    short: 'Restricted 1',
+    color: '#b91c1c',
+    bg: '#fef2f2',
+    explain: 'เฉพาะโครงการพิเศษของกระทรวง/หน่วยงานรัฐ — มีงบประมาณ วัตถุประสงค์ และระยะเวลาโครงการชัดเจน',
+  },
+  {
+    key: 'R2',
+    label: 'บัญชียาผู้ป่วยเฉพาะราย',
+    short: 'Restricted 2',
+    color: '#9f1239',
+    bg: '#fff1f2',
+    explain: 'ยาราคาแพงมากสำหรับผู้ป่วยที่มีความจำเป็นเฉพาะ — ต้องได้รับการอนุมัติจากระบบกำกับกลางก่อนใช้',
+  },
+];
+---
+<Layout title="หน้าหลัก">
+  <div class="pane">
+    <div class="pane-header">
+      <div class="pane-title">บัญชียาหลักแห่งชาติ พ.ศ. 2569</div>
+      <div class="pane-desc">
+        ราชกิจจานุเบกษา เล่ม ๑๔๓ ตอนพิเศษ ๘๕ ง · ๓๐ มีนาคม ๒๕๖๙
+      </div>
+    </div>
+
+    <!-- Grand total summary -->
+    <div class="summary-bar">
+      <div class="summary-total">
+        <span class="summary-num">{grandTotal}</span>
+        <span class="summary-label">รายการยาทั้งหมด</span>
+      </div>
+      <div class="summary-counts">
+        {ACCOUNT.map(a => (
+          <div class="summary-pill" style={`--c:${a.color};--bg:${a.bg}`}>
+            <span class="pill-badge">{a.key}</span>
+            <span class="pill-num">{totals[a.key]}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="prose">
+      <h2>บัญชีย่อย คืออะไร?</h2>
+    </div>
+    <div class="legend">
+      {ACCOUNT.map(a => (
+        <div class="legend-row">
+          <span class="legend-badge" style={`background:${a.bg};color:${a.color};border-color:${a.color}22`}>
+            {a.key}
+          </span>
+          <div class="legend-body">
+            <div class="legend-name">{a.label} <span class="legend-en">({a.short})</span></div>
+            <div class="legend-explain">{a.explain}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Drug group cards -->
+    <div class="prose" style="margin-top:2rem;">
+      <h2>ภาคผนวก 1 — 17 กลุ่มยา</h2>
+    </div>
+    <div class="group-grid">
+      {groups.map(g => (
+        <a href={`/drugs/${g.slug}/`} class="group-card">
+          <div class="group-card-num">กลุ่มยา {g.num}</div>
+          <div class="group-card-name">{g.en}</div>
+          <div class="group-card-th">{g.th}</div>
+          <div class="group-card-counts">
+            {g.counts.b  > 0 && <span class="mini-badge badge-b" >b·{g.counts.b}</span>}
+            {g.counts.s  > 0 && <span class="mini-badge badge-s" >s·{g.counts.s}</span>}
+            {g.counts.ex > 0 && <span class="mini-badge badge-ex">ex·{g.counts.ex}</span>}
+            {g.counts.R1 > 0 && <span class="mini-badge badge-r1">R1·{g.counts.R1}</span>}
+            {g.counts.R2 > 0 && <span class="mini-badge badge-r2">R2·{g.counts.R2}</span>}
+            <span class="mini-total">{g.total} รายการ</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="prose" style="margin-top:2.5rem;">
+      <h2>ภาคผนวก 2</h2>
+    </div>
+    <a href="/herbal/list/" class="group-card" style="max-width:300px;display:block;">
+      <div class="group-card-num">ภาคผนวก 2</div>
+      <div class="group-card-name">บัญชียาจากสมุนไพร</div>
+      <div class="group-card-th">Herbal Medicines</div>
+    </a>
+  </div>
+</Layout>
+
+<style>
+/* Summary bar */
+.summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.summary-total {
+  display: flex;
+  flex-direction: column;
+  min-width: 80px;
+}
+.summary-num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.summary-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+.summary-counts {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.summary-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4rem 0.65rem;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
+  border-radius: 6px;
+  gap: 0.15rem;
+}
+.pill-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  color: var(--c);
+  letter-spacing: 0.04em;
+}
+.pill-num {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--c);
+  line-height: 1;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.legend-row {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.legend-row:hover { background: rgba(0,0,0,.02); }
+.legend-badge {
+  display: inline-block;
+  min-width: 2.2rem;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.legend-body { flex: 1; }
+.legend-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.legend-en {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+.legend-explain {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+/* Group card counts */
+.group-card-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+  align-items: center;
+}
+.mini-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  padding: 0.1rem 0.38rem;
+  border-radius: 3px;
+}
+.badge-b  { background:#e8f5e9; color:#2d7d46; }
+.badge-s  { background:#f3e8ff; color:#6f42c1; }
+.badge-ex { background:#fff7ed; color:#b45309; }
+.badge-r1 { background:#fef2f2; color:#b91c1c; }
+.badge-r2 { background:#fff1f2; color:#9f1239; }
+.mini-total {
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  margin-left: auto;
+}
+</style>

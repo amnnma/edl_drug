@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="คำอธิบายและคำย่อ">
+  <div class="pane">
+    <div class="pane-header">
+      <a href="/" class="pane-back">← หน้าหลัก</a>
+      <div class="pane-title">คำอธิบายและคำย่อ</div>
+      <div class="pane-desc">คำอธิบายการใช้ตารางและคำย่อในบัญชียาหลักแห่งชาติ พ.ศ. 2569</div>
+    </div>
+    <div class="prose">
+      <h2>รูปแบบยา (Dosage Forms)</h2>
+      <table>
+        <thead><tr><th>คำย่อ</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td>tab</td><td>เม็ด (tablet)</td></tr>
+          <tr><td>cap</td><td>แคปซูล (capsule)</td></tr>
+          <tr><td>inj / sterile sol</td><td>ยาฉีด (injection)</td></tr>
+          <tr><td>susp</td><td>ยาน้ำแขวนตะกอน (suspension)</td></tr>
+          <tr><td>syr</td><td>ยาน้ำเชื่อม (syrup)</td></tr>
+          <tr><td>oral sol</td><td>สารละลายสำหรับรับประทาน</td></tr>
+          <tr><td>oint / cream</td><td>ยาขี้ผึ้ง / ครีม</td></tr>
+          <tr><td>MDI / DPI</td><td>ยาพ่น (metered dose / dry powder inhaler)</td></tr>
+          <tr><td>EC</td><td>เคลือบฟิล์ม ทนกรด (enteric coated)</td></tr>
+          <tr><td>SR</td><td>ออกฤทธิ์นาน (sustained release)</td></tr>
+          <tr><td>(hosp)</td><td>รูปแบบที่โรงพยาบาลผลิตเอง</td></tr>
+        </tbody>
+      </table>
+
+      <h2>ประเภทบัญชีย่อย</h2>
+      <table>
+        <thead><tr><th>คำย่อ</th><th>ชื่อ</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td><strong>b</strong></td><td>basic list</td><td>ยาพื้นฐาน สมควรเลือกใช้ก่อน มีประสิทธิศักย์และปลอดภัย</td></tr>
+          <tr><td><strong>s</strong></td><td>supplemental list</td><td>ยาทางเลือกลำดับรอง ใช้เมื่อไม่สามารถใช้ยาพื้นฐานได้</td></tr>
+          <tr><td><strong>ex</strong></td><td>exclusive list</td><td>ยาเฉพาะโรค มีเงื่อนไขการใช้เฉพาะ แนะนำให้ใช้โดยแพทย์ผู้เชี่ยวชาญ</td></tr>
+          <tr><td><strong>R1</strong></td><td>restricted list 1</td><td>ยาสำหรับโครงการพิเศษของหน่วยงานรัฐ</td></tr>
+          <tr><td><strong>R2</strong></td><td>restricted list 2</td><td>ยาสำหรับผู้ป่วยที่มีความจำเป็นเฉพาะ ต้องมีระบบกำกับและอนุมัติการสั่งใช้</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Layout>
